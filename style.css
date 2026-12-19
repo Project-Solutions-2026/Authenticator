@@ -1,0 +1,65 @@
+body { padding: 22px; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; gap: 12px; align-items: center; }
+header h1 { margin: 0; font-size: 22px; }
+header p { margin: 2px 0 0; }
+.grow { flex: 1; min-width: 0; }
+.hidden { display: none !important; }
+.small { font-size: 12.5px; }
+.mono { font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace; }
+label { font-size: 13px; color: var(--hub-muted); display: block; margin-top: 6px; }
+input, textarea, select { width: 100%; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.status { min-height: 1.3em; margin: 4px 0 0; font-size: 14px; }
+.status.ok { color: var(--hub-mint); }
+.status.bad { color: var(--hub-red); }
+.foot { margin-top: 2px; line-height: 1.5; }
+
+/* Account cards */
+#list { display: flex; flex-direction: column; gap: 10px; }
+.acc { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--hub-panel); border: 1px solid var(--hub-line); border-radius: var(--hub-radius); cursor: pointer; }
+.acc:hover { border-color: var(--hub-yellow); }
+.acc .who { flex: 1; min-width: 0; }
+.acc .issuer { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc .name { color: var(--hub-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc .code { font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace; font-size: 26px; letter-spacing: 1px; color: var(--hub-yellow); white-space: nowrap; }
+.acc .code.soon { color: var(--hub-red); }
+.acc .code.hidden-code { color: var(--hub-muted); letter-spacing: 3px; }
+.acc .copied { font-size: 12.5px; color: var(--hub-mint); min-width: 50px; text-align: right; }
+.acc .ring { width: 30px; height: 30px; flex: none; }
+.acc .ring circle { fill: none; stroke-width: 4; }
+.acc .ring .track { stroke: var(--hub-line); }
+.acc .ring .bar { stroke: var(--hub-yellow); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.acc .ring .bar.soon { stroke: var(--hub-red); }
+.acc .ring text { fill: var(--hub-muted); font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.acc .more { padding: 6px 10px; font-size: 13px; }
+.acc .next { padding: 6px 10px; font-size: 13px; }
+
+/* Editing an account */
+.edit { padding: 14px 16px; background: var(--hub-panel2); border: 1px solid var(--hub-line); border-radius: var(--hub-radius); margin-top: -6px; display: flex; flex-direction: column; gap: 6px; }
+.edit .row { margin-top: 6px; }
+.edit .danger { color: var(--hub-red); }
+.edit .confirm { color: var(--hub-red); font-size: 14px; margin: 8px 0 0; line-height: 1.45; }
+
+/* Panels */
+.panel { display: flex; flex-direction: column; gap: 8px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; }
+.panel-head h2 { margin: 0; }
+.panel h3 { margin: 12px 0 0; font-size: 15px; }
+.close { padding: 6px 12px; font-size: 13px; }
+.tabs { display: flex; gap: 6px; }
+.tab { flex: 1; }
+.tab.on { border-color: var(--hub-yellow); color: var(--hub-yellow); }
+.tabpane { display: flex; flex-direction: column; gap: 6px; }
+.tabpane p { margin: 4px 0; }
+details { margin-top: 4px; }
+summary { cursor: pointer; color: var(--hub-muted); font-size: 13.5px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.check { display: flex; gap: 8px; align-items: center; color: var(--hub-text); font-size: 14px; }
+.check input { width: auto; }
+#found ul { margin: 6px 0 10px; padding-left: 18px; line-height: 1.6; }
+#found h3 { margin-top: 6px; }
+#paste-zone { border: 1.5px dashed var(--hub-line); border-radius: var(--hub-radius); padding: 22px 14px; text-align: center; color: var(--hub-muted); cursor: text; outline: none; caret-color: transparent; user-select: none; }
+#paste-zone:focus { border-color: var(--hub-yellow); color: var(--hub-text); }
+select { -webkit-appearance: none; appearance: none; padding-right: 34px; cursor: pointer;
+  background: var(--hub-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a4a6b2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }

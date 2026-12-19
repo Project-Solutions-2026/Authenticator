@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Authenticator</title>
+  <link rel="stylesheet" href="_hub/hub.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="icon.svg" alt="" width="40" height="40">
+    <div class="grow">
+      <h1>Authenticator</h1>
+      <p class="hub-muted">Two-factor sign-in codes, kept on your computer.</p>
+    </div>
+    <button id="open-backup">Backup</button>
+    <button id="open-add" class="hub-primary">Add account</button>
+  </header>
+
+  <!-- Add account -->
+  <section id="add" class="hub-card panel hidden">
+    <div class="panel-head">
+      <h2>Add account</h2>
+      <button class="close" data-close="add" aria-label="Close">Close</button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="qr">QR code</button>
+      <button class="tab" data-tab="link">Setup link</button>
+      <button class="tab" data-tab="manual">Type it in</button>
+    </div>
+
+    <div class="tabpane" data-pane="qr">
+      <p class="hub-muted">Take a screenshot of the QR code on the website's setup page, then paste it below or open the saved file. This also works with the export QR codes from Google Authenticator.</p>
+      <div id="paste-zone" contenteditable="true" spellcheck="false" aria-label="Paste a screenshot here">Click here, then press Ctrl+V to paste a screenshot</div>
+      <button id="qr-open">Open a saved screenshot</button>
+    </div>
+
+    <div class="tabpane hidden" data-pane="link">
+      <p class="hub-muted">Some websites give a link that starts with otpauth:// instead of, or as well as, a QR code.</p>
+      <textarea id="link-text" rows="3" placeholder="otpauth://totp/..."></textarea>
+      <button id="link-go">Read link</button>
+    </div>
+
+    <div class="tabpane hidden" data-pane="manual">
+      <p class="hub-muted">Most websites have a "Can't scan it?" option that shows a secret key to type in.</p>
+      <label for="m-issuer">Website or service</label>
+      <input id="m-issuer" placeholder="For example: GitHub" autocomplete="off">
+      <label for="m-name">Account</label>
+      <input id="m-name" placeholder="For example: you@example.com" autocomplete="off">
+      <label for="m-secret">Secret key</label>
+      <input id="m-secret" class="mono" placeholder="For example: JBSW Y3DP EHPK 3PXP" autocomplete="off" spellcheck="false">
+      <details>
+        <summary>Advanced settings</summary>
+        <p class="hub-muted small">Leave these alone unless the website says otherwise.</p>
+        <div class="grid">
+          <label>Kind
+            <select id="m-type"><option value="totp">Changes over time</option><option value="hotp">Changes each time you use it</option></select>
+          </label>
+          <label>Digits
+            <select id="m-digits"><option>6</option><option>7</option><option>8</option></select>
+          </label>
+          <label>Algorithm
+            <select id="m-alg"><option>SHA1</option><option>SHA256</option><option>SHA512</option></select>
+          </label>
+          <label>Seconds per code
+            <input id="m-period" type="number" min="10" max="300" value="30">
+          </label>
+        </div>
+      </details>
+      <button id="manual-go">Check details</button>
+    </div>
+
+    <div id="found" class="hidden">
+      <h3 id="found-title"></h3>
+      <ul id="found-list"></ul>
+      <button id="found-save" class="hub-primary">Add</button>
+    </div>
+    <p id="add-status" class="status"></p>
+  </section>
+
+  <!-- Backup -->
+  <section id="backup" class="hub-card panel hidden">
+    <div class="panel-head">
+      <h2>Backup</h2>
+      <button class="close" data-close="backup" aria-label="Close">Close</button>
+    </div>
+    <p class="hub-muted">If you lose your codes you can be locked out of your accounts, so keep a backup somewhere safe, such as a USB stick. Backups are encrypted with a password you choose.</p>
+
+    <h3>Save a backup</h3>
+    <label for="b-pw">Backup password</label>
+    <input id="b-pw" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+    <label for="b-pw2">Type it again</label>
+    <input id="b-pw2" type="password" autocomplete="new-password">
+    <button id="b-save">Save backup</button>
+    <p id="b-status" class="status"></p>
+
+    <h3>Restore a backup</h3>
+    <div class="row">
+      <button id="r-pick">Choose a backup file</button>
+      <span id="r-file" class="hub-muted">No file chosen</span>
+    </div>
+    <label for="r-pw">Backup password</label>
+    <input id="r-pw" type="password" autocomplete="current-password">
+    <button id="r-go" disabled>Restore</button>
+    <p id="r-status" class="status"></p>
+
+    <h3>Settings</h3>
+    <label class="check"><input id="s-hide" type="checkbox"> Hide codes until I click them</label>
+  </section>
+
+  <input id="search" class="hidden" type="search" placeholder="Search accounts" autocomplete="off">
+
+  <!-- Accounts -->
+  <section id="list"></section>
+
+  <section id="empty" class="hub-card hidden">
+    <h2>No accounts yet</h2>
+    <p class="hub-muted">When a website asks you to set up two-factor sign-in, choose the authenticator app option. It shows a QR code: take a screenshot of it, press Add account, and open or paste the screenshot. Authenticator then shows a new code every 30 seconds for you to type in when you sign in.</p>
+    <button id="empty-add" class="hub-primary">Add your first account</button>
+  </section>
+
+  <p class="hub-muted small foot">Codes depend on your computer's clock. If they're refused, check the date and time are set automatically. Your accounts are saved inside Solutions Hub, encrypted with your hub password.</p>
+
+  <script src="_hub/hub.js"></script>
+  <script src="jsQR.js"></script>
+  <script src="otp.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
