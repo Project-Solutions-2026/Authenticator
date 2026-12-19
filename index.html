@@ -30,9 +30,8 @@
     </div>
 
     <div class="tabpane" data-pane="qr">
-      <p class="hub-muted">Take a screenshot of the QR code on the website's setup page, then paste it below or open the saved file. This also works with the export QR codes from Google Authenticator.</p>
-      <div id="paste-zone" contenteditable="true" spellcheck="false" aria-label="Paste a screenshot here">Click here, then press Ctrl+V to paste a screenshot</div>
-      <button id="qr-open">Open a saved screenshot</button>
+      <p class="hub-muted">Take a screenshot of the QR code on the website's setup page, save it, then open it here. Authenticator finds the QR code anywhere in the picture. This also works with the export QR codes from Google Authenticator.</p>
+      <button id="qr-open" class="hub-primary">Choose an image</button>
     </div>
 
     <div class="tabpane hidden" data-pane="link">
@@ -115,7 +114,7 @@
 
   <section id="empty" class="hub-card hidden">
     <h2>No accounts yet</h2>
-    <p class="hub-muted">When a website asks you to set up two-factor sign-in, choose the authenticator app option. It shows a QR code: take a screenshot of it, press Add account, and open or paste the screenshot. Authenticator then shows a new code every 30 seconds for you to type in when you sign in.</p>
+    <p class="hub-muted">When a website asks you to set up two-factor sign-in, choose the authenticator app option. It shows a QR code: take a screenshot of it, press Add account, and choose the screenshot. Authenticator then shows a new code every 30 seconds for you to type in when you sign in.</p>
     <button id="empty-add" class="hub-primary">Add your first account</button>
   </section>
 

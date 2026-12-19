@@ -1,7 +1,7 @@
 {
   "name": "Authenticator",
   "description": "Two-factor sign-in codes for your accounts, kept on your computer and backed up only where you choose.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Project Solutions",
   "entry": "index.html",
   "icon": "icon.svg",

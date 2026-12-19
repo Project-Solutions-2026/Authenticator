@@ -306,6 +306,8 @@ function decodeImage(source) {
 }
 
 async function fromImageBlob(blob) {
+  pending = [];
+  $("found").classList.add("hidden");
   say("add-status", "Looking for a QR code...");
   let bmp;
   try { bmp = await createImageBitmap(blob); }
@@ -317,56 +319,15 @@ async function fromImageBlob(blob) {
 }
 
 $("qr-open").onclick = async () => {
+  pending = [];
+  $("found").classList.add("hidden");
+  say("add-status", "");
   try {
     const f = await hub.files.open({ as: "bytes", extensions: ["png", "jpg", "jpeg", "webp", "bmp", "gif"], title: "choose a screenshot of the QR code" });
     if (!f) return;
     await fromImageBlob(new Blob([f.bytes]));
   } catch (e) { say("add-status", e.message, "bad"); }
 };
-
-async function blobFromImg(imgEl) {
-  try {
-    const r = await fetch(imgEl.src);
-    return await r.blob();
-  } catch (e) { return null; }
-}
-
-async function handlePaste(e) {
-  const cd = e.clipboardData;
-  const items = [...(cd?.items || [])];
-  const item = items.find((i) => i.kind === "file" && i.type.startsWith("image/"));
-  const file = item ? item.getAsFile() : [...(cd?.files || [])].find((f) => f.type.startsWith("image/"));
-  const text = (cd?.getData("text") || "").trim();
-  const inZone = e.target === $("paste-zone") || $("paste-zone").contains(e.target);
-  if (!inZone && !file && !/^otpauth(-migration)?:\/\//i.test(text)) return; // ordinary pasting into a text box
-  if ($("add").classList.contains("hidden")) openPanel("add");
-  if (file) { e.preventDefault(); await fromImageBlob(file); return; }
-  if (text) { e.preventDefault(); fromText(text); return; }
-  if (!inZone) return;
-  // Some web engines only put a pasted picture into the page itself, so let the paste box
-  // take it, then read the picture back out and empty the box.
-  setTimeout(async () => {
-    const zone = $("paste-zone");
-    const imgEl = zone.querySelector("img");
-    resetZone();
-    if (!imgEl) { say("add-status", "There's no picture on the clipboard. Take a screenshot of the QR code first, then paste it here.", "bad"); return; }
-    const blob = await blobFromImg(imgEl);
-    if (blob) await fromImageBlob(blob);
-    else say("add-status", "That picture couldn't be read. Save the screenshot and use Open a saved screenshot instead.", "bad");
-  }, 150);
-}
-
-const ZONE_TEXT = "Click here, then press Ctrl+V to paste a screenshot";
-function resetZone() { $("paste-zone").textContent = ZONE_TEXT; }
-document.addEventListener("paste", handlePaste, true);
-// Typing in the paste box does nothing; it only catches pastes and dropped pictures.
-$("paste-zone").addEventListener("beforeinput", (e) => { if (e.inputType !== "insertFromPaste") e.preventDefault(); });
-$("paste-zone").addEventListener("drop", async (e) => {
-  e.preventDefault();
-  const f = [...(e.dataTransfer?.files || [])].find((x) => x.type.startsWith("image/"));
-  if (f) await fromImageBlob(f);
-});
-$("paste-zone").addEventListener("dragover", (e) => e.preventDefault());
 
 // ---------- Backup ----------
 $("b-save").onclick = async () => {

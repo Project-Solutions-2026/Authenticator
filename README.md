@@ -16,8 +16,7 @@ https://github.com/Project-Solutions-2026/Authenticator
 
 **Add an account.** On the website, turn on two-factor sign-in and choose the authenticator app option. It shows a QR code. Then, in Authenticator, press Add account and either:
 
-- take a screenshot of the QR code, click the paste box and press Ctrl+V
-- open a saved screenshot of it
+- take a screenshot of the QR code, save it, and choose it with Choose an image (Authenticator finds the QR code anywhere in the picture)
 - paste the setup link (it starts with `otpauth://`), if the website gives one
 - or choose Type it in and enter the secret key from the website's "Can't scan it?" option
 
@@ -25,7 +24,7 @@ The website will ask for a code to finish setting up. Click the account in Authe
 
 **Sign in.** When a website asks for your code, open Authenticator and click the account. The code is copied, ready to paste. The ring shows how many seconds the code has left. Codes turn red in their last 5 seconds, so if it's red, wait for the next one.
 
-**Moving from Google Authenticator.** In Google Authenticator, choose Transfer accounts, then Export accounts. Take a screenshot of each QR code it shows and add them here the same way. Every account in the code is added at once.
+**Moving from Google Authenticator.** In Google Authenticator, choose Transfer accounts, then Export accounts. Take a screenshot of each QR code it shows and choose them here the same way. Every account in the code is added at once.
 
 ## Keep a backup
 
