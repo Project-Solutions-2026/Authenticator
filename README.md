@@ -4,6 +4,16 @@ Two-factor sign-in codes for your accounts, kept on your computer. No account, n
 
 ![Authenticator in Solutions Hub](screenshot.png)
 
+## Videos
+
+How to use it (1 min 6 s):
+
+https://github.com/user-attachments/assets/80c59568-dd1e-4ec3-b885-c3af3f22c39a
+
+Promo (35 s):
+
+https://github.com/user-attachments/assets/f6f87ecb-fa82-44d1-b85a-bf69e9bb7bf1
+
 ## Install it
 
 You need Solutions Hub 0.3 or newer. In the hub, go to Home, Community app, Add from GitHub, and paste:
